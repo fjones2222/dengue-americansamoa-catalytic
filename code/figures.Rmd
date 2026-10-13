@@ -171,7 +171,8 @@ neccesary_years= long_dataset %>%
 #alternative figure 1
 f1 <- ArboNET_Case_Data %>%
       count(year) %>%
-      bind_rows(data.frame(n=c(NA,NA,NA,NA,NA,NA,NA,NA,0,0,0,0),year=c(2008:2015,2019,2020,2021,2023))) %>%
+      bind_rows(data.frame(n=c(NA,NA,NA,NA,NA,NA,NA,NA,NA,0,0,0,0),
+                           year=c(2007:2015,2019,2020,2021,2023))) %>%
       mutate(n_char=ifelse(is.na(n),
                            "NR",as.character(n)
                            ))%>% 
@@ -181,7 +182,7 @@ f1 <- ArboNET_Case_Data %>%
       ggplot(aes(x=year,y=n))+
       geom_col(fill="#3182BD")+
       geom_text(aes(label=n_char,y=label_height))+
-      scale_x_continuous("Year",limits=c(2008,2024),breaks=2008:2023)+
+      scale_x_continuous("Year",limits=c(2007,2024),breaks=2007:2023)+
       scale_y_continuous("Number of Cases", limits = c(0,650),breaks=seq(0,600,100))+
       theme_cowplot()+
       
@@ -520,10 +521,10 @@ svyglm(sero_binary ~ arrive_as, design = nonend_born.dsn, family = quasibinomial
 #this step takes awhile
 modelobject<- former <- read_rds(file="output/model_fits/20261007_939_former_1_0_2007_1.25300157782569.rds")
 
-modelobject$fit 
-
 summary(modelobject$fit)$summary %>%
       data.frame()  %>% summary()
+
+
 
 
 library(tidybayes)
@@ -551,6 +552,19 @@ library(ggplot2)
 
 source("code/catalytic_model/load_case_data.R")
 
+f3a <-seroprev_fitgraph(former$dataset,former$fit) +
+           cowplot::theme_cowplot()+
+           scale_x_continuous(name='Age of serosurvey participant in 2023',breaks=9:17,labels=8:16)
+
+f3b <- ggdraw(year_fitgraph(former$fit) +
+                         cowplot::theme_cowplot()+
+                               ylab("Observed or\nModeled Cases")
+                               )+
+                   draw_grob(get_legend(fake_plot),x=0.55,y=0.2)
+
+f3c <- ggdraw(agegroup_fitgraph(former$fit)+
+                               ylab("Observed or\nModeled Cases") +cowplot::theme_cowplot())+
+                               draw_grob(get_legend(fake_plot),x=0.55,y=0.25)
 
 f3 <- cowplot::plot_grid(
      seroprev_fitgraph(former$dataset,former$fit) +
@@ -571,6 +585,9 @@ f3 <- cowplot::plot_grid(
       labels=c("A","")
       )
 
+
+
+
 f3
 
 # ggsave(filename="output/figures/figure3.png", plot=f3, height=5)
@@ -578,6 +595,19 @@ f3
 ggsave(filename="output/figures/figure3_bg_new.tiff", plot=f3,
        height = 4.6,width=6.5,scale=1.1,
      bg="white")
+
+ggsave(filename="output/figures/panels/f3a.tiff", plot=f3a,
+       height = 2.3,width=6.5,scale=1.1,
+     bg="white")
+
+ggsave(filename="output/figures/panels/f3b.tiff", plot=f3b,
+       height = 2.3,width=3.2,scale=1.1,
+     bg="white")
+
+ggsave(filename="output/figures/panels/f3c.tiff", plot=f3c,
+       height = 2.3,width=3.2,scale=1.1,
+     bg="white")
+
 
 #old figure 3
 
@@ -808,7 +838,7 @@ modelfit<-modelobject$fit
 # 
 # draws1 <- read_rds("data/generated_data/figure4/draws1.rds")
 # f4a_p2_df <- read_rds("data/generated_data/figure4/f4a_p2_df.rds")
-# # pop_groups <- read_rds("data/generated_data/figure4/pop_groups.rds")
+# pop_groups <- read_rds("data/generated_data/figure4/pop_groups.rds")
 # cumlambdas <- read_rds("data/generated_data/figure4/cumlambdas.rds")
 # draws3_2023 <- read_rds("data/generated_data/figure4/draws3_2023.rds")
 
@@ -979,6 +1009,7 @@ figure4 <- plot_grid(
                   ),nrow=2)
 
                      
+
 #           ,
 #       axis="bl",
 #        label_size = 12,   
@@ -1009,8 +1040,6 @@ figure4 <- plot_grid(
 
 figure4
 
-f4_height <- 5
-f4_width <-5
 
 # ggsave(filename = "output/figures/figure4_new.png",
 #        plot = figure4,
@@ -1026,10 +1055,49 @@ f4_width <-5
 #        scale=1.1
 #        )
 
+
+
+f4_height <- 5
+f4_width <-5
+
 ggsave(filename = "output/figures/figure4_bg_new_new.tiff",
        plot = figure4,
        height = f4_height,
        width = f4_width,
+       scale=1.1,
+       bg="white"
+       )
+
+
+
+ggsave(filename = "output/figures/panels/f4a_p1.tiff",
+       plot = f4a_p1,
+       height = f4_height/2,
+       width = f4_width/3*2,
+       scale=1.1,
+       bg="white"
+       )
+
+ggsave(filename = "output/figures/panels/f4a_p2.tiff",
+       plot = f4a_p2,
+       height = f4_height/2,
+       width = f4_width/3,
+       scale=1.1,
+       bg="white"
+       )
+
+ggsave(filename = "output/figures/panels/f4b.tiff",
+       plot = f4b+theme(legend.position = "none"),
+       height = f4_height/2,
+       width = f4_width/2,
+       scale=1.1,
+       bg="white"
+       )
+
+ggsave(filename = "output/figures/panels/f4c.tiff",
+       plot = f4c,
+       height = f4_height/2,
+       width = f4_width/2,
        scale=1.1,
        bg="white"
        )
@@ -1081,16 +1149,16 @@ f4b_table%>%
 
 
 pop_groups%>%
-      mutate(actual_year = 2023 + (year - 64)) %>%
+      mutate(actual_year = 2023 + (year - 17)) %>%
       filter(actual_year %in% c(2016,2018,2023)) %>% 
       group_by(.draw) %>%
       mutate(diff_2016=susc-susc[actual_year==2016],
              ratio_2016=susc/susc[actual_year==2016]
              )%>%
       group_by(actual_year) %>%
-      summarise(median(ratio_2016),
-                quantile(ratio_2016,0.025),
-              quantile(ratio_2016,0.975)
+      summarise(med=median(ratio_2016),
+                lb=quantile(ratio_2016,0.025),
+              ub=quantile(ratio_2016,0.975)
                 )
 
 
@@ -1222,7 +1290,9 @@ cohort_fig
 
 ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort.png")
 ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort.pdf")
-ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort_new.tiff")
+ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort_new.tiff",
+       height = 5,width=6
+       )
 
 # plot_grid(fig2c,labels=c("C"))
 
@@ -1827,5 +1897,83 @@ plot_grid(ssonly_p1,ssonly_p2,nrow=2,align = "hv",
 
 
 
+### comment on the reporting rate
 
+```{r}
+
+modelobject<- read_rds(file="output/model_fits/20261007_939_former_1_0_2007_1.25300157782569.rds")
+
+compare_draws <- modelobject$fit %>%
+      spread_draws(reporting_rate[T_case],
+                   lambda[yr],reprate_pvss
+                   ) %>% 
+      mutate(year_rr=T_case+2015,
+             year=2006+yr
+             )%>% 
+      filter(year_rr==year) 
+
+compare_draws %>% summary()
+
+compare_draws %>%
+      group_by(year)%>%
+      median_qi() %>%
+      select(year,
+             reporting_rate,reporting_rate.lower,
+             reporting_rate.upper
+             )
+
+
+sf_p1 <- compare_draws %>%
+      group_by(year)%>%
+      median_qi()%>%
+      ggplot(aes(x=factor(year),y=reporting_rate))+
+      geom_point()+
+      geom_linerange(aes(ymin=reporting_rate.lower,ymax=reporting_rate.upper))+
+      ylab("Secondary case\nreporting rate")+
+      xlab("Year")+
+      theme(axis.text.x = element_text(angle = 45,hjust = 1)
+            )
+
+
+sf_p2_df <- compare_draws %>%
+      median_qi()%>%
+      filter(year==2023)
+
+sf_p2_df %>%
+      select(reprate_pvss,
+             reprate_pvss.lower,reprate_pvss.upper
+             )
+
+sf_p2 <- sf_p2_df%>%
+      mutate(year="")%>%
+      ggplot(aes(x=factor(year),y=reprate_pvss))+
+      geom_point()+
+      geom_linerange(aes(ymin=reprate_pvss.lower,ymax=reprate_pvss.upper))+
+      ylab("Primary vs secondary\nreporting rate ratio")+
+      xlab("")+
+      theme(
+            axis.ticks.x =element_blank())
+
+sf_p3 <- compare_draws %>%
+      mutate(FOI=cumhaz_to_prob(4*lambda))%>%
+      ggplot(aes(x=FOI,y=reporting_rate))+
+      geom_point(alpha=0.01)+
+      scale_y_continuous("Secondary case reporting rate (logit scale)",trans="logit",
+                         breaks=c(0.01,0.1,0.4))+
+      xlab("Annual FOI")+
+      facet_wrap(.~year)
+
+
+new_sf <- plot_grid(sf_p1,sf_p2,ncol=2,rel_widths = c(2.5,1),labels=c("A","B")) %>%
+      plot_grid(sf_p3,nrow=2,rel_heights = c(1,2),labels = c("","C"))
+
+
+new_sf
+
+ggsave(
+      plot=new_sf,
+      height = 5,width=5,
+      filename="output/figures/supplementary_figures/reporting_rate_fig.tiff",scale = 1.4)
+
+```
 
