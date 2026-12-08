@@ -834,13 +834,12 @@ modelfit<-modelobject$fit
 
 
 
-# 
-# 
-# draws1 <- read_rds("data/generated_data/figure4/draws1.rds")
-# f4a_p2_df <- read_rds("data/generated_data/figure4/f4a_p2_df.rds")
-# pop_groups <- read_rds("data/generated_data/figure4/pop_groups.rds")
-# cumlambdas <- read_rds("data/generated_data/figure4/cumlambdas.rds")
-# draws3_2023 <- read_rds("data/generated_data/figure4/draws3_2023.rds")
+
+draws1 <- read_rds("data/generated_data/figure4/draws1.rds")
+f4a_p2_df <- read_rds("data/generated_data/figure4/f4a_p2_df.rds")
+pop_groups <- read_rds("data/generated_data/figure4/pop_groups.rds")
+cumlambdas <- read_rds("data/generated_data/figure4/cumlambdas.rds")
+draws3_2023 <- read_rds("data/generated_data/figure4/draws3_2023.rds")
 
 
 
@@ -865,7 +864,8 @@ f4a_p1 <- ggplot(draws1, aes(x = actual_year)) +
       geom_point(aes(y = cumhaz_to_prob(median)),size=f4_size,alpha=f4_alpha) +
       geom_linerange(aes(ymin = cumhaz_to_prob(lower), ymax = cumhaz_to_prob(upper)),lwd=f4_lwd) +
       scale_x_continuous("Year",breaks = 2007:2023) +  # Show all years
-      theme_minimal() +  # Using minimal theme
+      # theme_minimal() +  # Using minimal theme
+      theme_bw() +  # Using minimal theme
       theme(
             panel.grid.minor = element_blank(),  # Remove minor grid lines
             panel.grid.major = element_blank(),  # Remove major grid lines
@@ -886,7 +886,8 @@ f4a_p2<- f4a_p2_df%>%
       geom_hline(yintercept = 0,col="black",lty=2)+
       geom_point(size=f4_size,alpha=f4_alpha)+
       geom_linerange(aes(ymin=cumhaz_to_prob(.lower),ymax=cumhaz_to_prob(.upper)),lwd=f4_lwd)+
-      theme_minimal()+
+      # theme_minimal()+
+      theme_bw() +  # Using minimal theme
       xlab("Setting") +  # Using minimal theme
       theme(
             panel.grid.minor = element_blank(),  # Remove minor grid lines
@@ -948,7 +949,8 @@ f4b <- ggplot(f4b_table, aes(x = year, y = median, color = fct_rev(Type), fill =
       ) +
        scale_color_brewer(palette = "Dark2")+
       scale_fill_brewer(palette = "Dark2")+
-      theme_minimal(base_size = 12) +
+      # theme_minimal(base_size = 12) +
+      theme_bw() +  # Using minimal theme
       theme(
             legend.title = element_text(face = "bold"),
             legend.text = element_text(size = 10),
@@ -985,7 +987,8 @@ f4c <- draws3_2023 %>%
       ggplot(aes(x=age_group,y=median*100))+
       geom_point(col="#D95F02",size=3,alpha=f4_alpha)+
       geom_linerange(aes(ymin=lb*100,ymax=ub*100),col="#D95F02",lwd=1) +  # Set limits and breaks
-      theme_minimal() +
+      # theme_minimal() +  # Using minimal theme
+      theme_bw() +  # Using minimal theme
       labs(x = "Age (years) in 2023",
            y = "%  infected\n only once with DENV") +
       theme(
@@ -1060,7 +1063,7 @@ figure4
 f4_height <- 5
 f4_width <-5
 
-ggsave(filename = "output/figures/figure4_bg_new_new.tiff",
+ggsave(filename = "output/figures/figure4_bg_new_new_ticks.tiff",
        plot = figure4,
        height = f4_height,
        width = f4_width,
