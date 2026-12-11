@@ -2,6 +2,7 @@
 /data
 /data.zip
 /output
+/OLDcode
 
 # History files
 .Rhistory
