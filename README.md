@@ -1,5 +1,5 @@
 # dengue-americansamoa-catalytic
-Code for manuscript on dengue catalytic model in American Samoa.
+This repository includes the code used to conduct analyses and generate figures for the manuscript entitled "Reconstruction of Dengue Transmission Using Serologic and Age-Specific Case Data, American Samoa, 2007-2023" by Kiplagat et al.
 
 figures.Rmd: This file includes the code needed for generating figures for Kiplagat et al once the model was fit
 
