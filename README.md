@@ -1,7 +1,9 @@
 # dengue-americansamoa-catalytic
 Code for manuscript on dengue catalytic model in American Samoa.
 
+figures.Rmd - includes the code needed for generating figures for Kiplagat et al
 
+catalytic_model/ includes all the files necessary for running the catalytic model
 
 Kiplagat SJ, Jones FK, Hitchings MD, Anesi S, Papu A, Desale H, Perez-Padilla J, Jones ES, Delorey M, Adams LE, Paz-Bailey G. Reconstruction of Dengue Transmission Using Serologic and Age-Specific Case Data, American Samoa, 2007-2023. Emerging infectious diseases. 2026 Dec;32(14):41-8.
 
