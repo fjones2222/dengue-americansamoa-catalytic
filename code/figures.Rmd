@@ -101,74 +101,6 @@ neccesary_years= long_dataset %>%
 
 ```{r}
 
-# #old figure 1
-# silent_ob_2009 <- data.frame(
-#       serotype=c("DENV-4 outbreak?"),
-#       cases=55519*644/100000,
-#       year=c(2009)
-#       )
-# 
-# silent_ob_2015 <- data.frame(
-#       serotype=c("DENV-3 outbreak?"),
-#       cases=c(898/2),
-#       year=c(2015)
-#       )
-# 
-# 
-# f1 <- ArboNET_Case_Data %>%
-#       count(year) %>%
-#       bind_rows(data.frame(n=0,year=c(2019,2020,2021,2023))) %>%
-#       ggplot(aes(x=year,y=n))+
-#       geom_col(fill="#3182BD")+
-#       geom_col(data=silent_ob_2009,aes(x=year,y=cases),lty=2,fill=NA,
-#                col="black"
-#                )+
-#       geom_col(data=silent_ob_2015,aes(x=year,y=cases),lty=2,fill=NA,col="black")+
-#       geom_text(aes(label=n,y=n+15))+
-#       scale_x_continuous("Year",limits=c(2008,2024),breaks=2008:2023)+
-#       scale_y_continuous("Number of Cases", limits = c(0,600),breaks=seq(0,600,100))+
-#       theme_cowplot()+
-#       
-#       # Serosurvey annotation boxes
-#       annotate("label", x = 2010.5, y = 200,
-#                label = "2010 Serosurvey\n18–25 yrs: 89.0%\n26–40 yrs: 99.5%\nn=395",
-#                size = 4, color = "black", fill = "white", label.size = 0.5,
-#                lineheight = 1.3, hjust = 0.3, vjust = 0.5) +
-#       annotate("label", x = 2023, y = 200,
-#                label = "2023 Serosurvey\n7–16 yrs: 59%\nn=887",
-#                size = 4, color = "black", fill = "white", label.size = 0.5,
-#                lineheight = 1.2, hjust = 0.5, vjust = 0.5)+
-# 
-#       # Arrows from serosurvey boxes
-#       annotate("segment",
-#                x = 2011, xend = 2010.1,
-#                y = 120, yend = 0,
-#                arrow = arrow(length = unit(0.7, "cm")),
-#                color = "black", linewidth = 1.2) +
-#       annotate("segment",
-#                x = 2023, xend = 2023,
-#                y = 140, yend = 40,
-#                arrow = arrow(length = unit(0.7, "cm")),
-#                color = "black", linewidth = 1.2)+
-#       annotate("text", x = 2009, y = silent_ob_2009$cases+40,
-#                label = "DENV-4\noutbreak?",
-#                size = 4)+
-#       annotate("text", x = 2015, y = silent_ob_2015$cases+40,
-#                label = "DENV-3\noutbreak?",
-#                size = 4)+
-#       annotate("text", x = 2017, y = 508+60,
-#                label = "DENV-2\noutbreak",
-#                col="#3182BD",
-#                size = 4)
-
-
-
-# ggsave(filename="output/figures/figure1.png", plot=f1,height=3,width = 5.8,scale=1.5)
-# ggsave(filename="output/figures/figure1.pdf", plot=f1)
-# ggsave(filename="output/figures/figure1_new.tiff", plot=f1)
-
-
-#alternative figure 1
 f1 <- ArboNET_Case_Data %>%
       count(year) %>%
       bind_rows(data.frame(n=c(NA,NA,NA,NA,NA,NA,NA,NA,NA,0,0,0,0),
@@ -219,10 +151,9 @@ f1 <- ArboNET_Case_Data %>%
                size = 4)
 
 f1
+```
 
-
-# ggsave(filename="output/figures/figure1.png", plot=f1,height=3.9,width = 6.5,scale=1.5)
-# ggsave(filename="output/figures/figure1.pdf", plot=f1,height=3.9,width = 6.5,scale=1.5)
+```{r}
 ggsave(filename="output/figures/figure1_bg_new.tiff", plot=f1,height=3.9,width = 6.5,scale=1.5,
        bg = "white"
        )
@@ -317,7 +248,7 @@ long_dataset %>%
 ```
 
 
-## Figure 2:  Modeled prevalence of past dengue virus infection among school children in 2023 serosurvey by place of birth and reported residency during the 2017 to 2018 outbreak --- American Samoa, 2023. 
+## Supplementary analysis based on residency history
 
 ```{r}
 
@@ -481,10 +412,13 @@ f2 <- plot_grid(f2a,f2b,rel_widths = c(1,1.1),
 
 f2      
 
-# ggsave(filename="output/figures/figure2.png", plot=f2, width=6.5,height=3.7,scale=1.5)
-# ggsave(filename="output/figures/figure2.pdf", plot=f2)
-ggsave(filename="output/figures/figure2_new.tiff", width=6.5,height=3.7,scale=1.5,plot=f2)
+```
 
+```{r}
+ggsave(filename="output/figures/figure2_new.tiff", width=6.5,height=3.7,scale=1.5,plot=f2)
+```
+
+```{r}
 
 f2_df
 
@@ -493,9 +427,6 @@ svyglm(sero_binary ~ birth_group, design = as.dsn, family = quasibinomial()) %>%
 svyglm(sero_binary ~ fct_rev(ob_location), design = as.dsn, family = quasibinomial()) %>% summary()
 
 
-# svyglm(sero_binary ~ fct_rev(ob_location)*birth_group, design = as.dsn, family = quasibinomial()) %>% summary()
-
-# nonend_born <- survey_dataset %>% filter(birth_group=="Non-endemic") 
 
 as.dsn
 
@@ -514,7 +445,7 @@ svyglm(sero_binary ~ arrive_as, design = nonend_born.dsn, family = quasibinomial
 ```
 
 
-## Figure 3: Assessment of catalytic model fit to serological and case data
+## Figure 2: Assessment of catalytic model fit to serological and case data
 
 ```{r}
 
@@ -530,12 +461,12 @@ summary(modelobject$fit)$summary %>%
 library(tidybayes)
 
 modelobject$fit %>% 
-      spread_draws(frailty_alpha) %>% summary()
+      spread_draws(frailty_alpha) %>% 
       mutate(frailty_alpha=1/frailty_alpha)%>%
       median_qi() 
       
 
-fake_plot <- data.frame(year=c(2020,2020),value=c(1,2),type=c("Observed","Model estimated")) %>%
+we_plot <- data.frame(year=c(2020,2020),value=c(1,2),type=c("Observed","Model estimated")) %>%
       ggplot(aes(x=year))+
             geom_col(aes(y=value,fill=fct_rev(type)))+
       geom_point(aes(y=value,col=fct_rev(type)))+
@@ -560,11 +491,11 @@ f3b <- ggdraw(year_fitgraph(former$fit) +
                          cowplot::theme_cowplot()+
                                ylab("Observed or\nModeled Cases")
                                )+
-                   draw_grob(get_legend(fake_plot),x=0.55,y=0.2)
+                   draw_grob(get_legend(we_plot),x=0.55,y=0.2)
 
 f3c <- ggdraw(agegroup_fitgraph(former$fit)+
                                ylab("Observed or\nModeled Cases") +cowplot::theme_cowplot())+
-                               draw_grob(get_legend(fake_plot),x=0.55,y=0.25)
+                               draw_grob(get_legend(we_plot),x=0.55,y=0.25)
 
 f3 <- cowplot::plot_grid(
      seroprev_fitgraph(former$dataset,former$fit) +
@@ -574,10 +505,10 @@ f3 <- cowplot::plot_grid(
                          cowplot::theme_cowplot()+
                                ylab("Observed or\nModeled Cases")
                                )+
-                               draw_grob(get_legend(fake_plot),x=0.55,y=0.2),
+                               draw_grob(get_legend(we_plot),x=0.55,y=0.2),
                          ggdraw(agegroup_fitgraph(former$fit)+
                                ylab("Observed or\nModeled Cases") +cowplot::theme_cowplot())+
-                               draw_grob(get_legend(fake_plot),x=0.55,y=0.25),
+                               draw_grob(get_legend(we_plot),x=0.55,y=0.25),
                          nrow = 1,
                          labels=c("B","C")
 
@@ -589,48 +520,13 @@ f3 <- cowplot::plot_grid(
 
 
 f3
+```
 
-# ggsave(filename="output/figures/figure3.png", plot=f3, height=5)
-# ggsave(filename="output/figures/figure3.pdf", plot=f3)
+```{r}
+
 ggsave(filename="output/figures/figure3_bg_new.tiff", plot=f3,
        height = 4.6,width=6.5,scale=1.1,
      bg="white")
-
-ggsave(filename="output/figures/panels/f3a.tiff", plot=f3a,
-       height = 2.3,width=6.5,scale=1.1,
-     bg="white")
-
-ggsave(filename="output/figures/panels/f3b.tiff", plot=f3b,
-       height = 2.3,width=3.2,scale=1.1,
-     bg="white")
-
-ggsave(filename="output/figures/panels/f3c.tiff", plot=f3c,
-       height = 2.3,width=3.2,scale=1.1,
-     bg="white")
-
-
-#old figure 3
-
-# f3 <- cowplot::plot_grid(
-#       former$p1 +cowplot::theme_cowplot()+scale_x_continuous(name='Birth year of serosurvey participant',breaks=9:17,labels=2015:2007),#+
-#             #             scale_color_manual(name=NULL,values=c(NA,'#4581B4'),
-#             #                                na.value=NA,labels=c('Observed','Model estimated'))+
-#             # scale_fill_manual(name=NULL,values=c(NA,'#4581B4'),
-#             #                   na.value=NA,labels=c('Observed','Model estimated')),     
-#       cowplot::plot_grid(ggdraw(former$p2 +
-#                          cowplot::theme_cowplot())+
-#                                draw_grob(get_legend(fake_plot),x=0.55,y=0.2),
-#                          ggdraw(former$p3 +cowplot::theme_cowplot())+
-#                                draw_grob(get_legend(fake_plot),x=0.55,y=0.25),
-#                          nrow = 1,
-#                          labels=c("B","C")
-#                          
-#       ), ncol=1,
-#       labels=c("A",""),return_all = TRUE
-#       )
-
-
-
 
 
 ```
@@ -643,7 +539,6 @@ ggsave(filename="output/figures/panels/f3c.tiff", plot=f3c,
 modelfit<-modelobject$fit
 
 
-# modelfit %>% shinystan::launch_shinystan()
 #refining this based on the recs 
 draws1 <- modelfit %>%
       spread_draws(lambda[year]) %>%
@@ -696,26 +591,6 @@ f4a_p2_df <- modelfit%>%
 
 
 lambdas <- modelfit %>% spread_draws(lambda[t]) 
-
-modelfit %>% spread_draws(pre_lambda) %>% median_qi() %>%
-      rename(lambda=pre_lambda) %>%
-      mutate(t=0)%>%
-      bind_rows(
-           lambdas %>%
-      group_by(t)%>%
-      median_qi()   
-      )%>%
-      mutate(year=2023-17+t)%>%
-      mutate(period=ifelse(year<2007,"Pre-2007","Post-2007"))%>%
-            ggplot(aes(x=year,y=lambda,col=period))+
-            geom_point()+
-            geom_linerange(aes(ymin=.lower,ymax=.upper))
-     
-     
-      
-
-
-
 
 ages <- 1:49
 times <-1:17
@@ -812,7 +687,9 @@ draws3_2023 <- modelobject$fit%>%
                   .groups = 'drop'
             ) 
       
+```
 
+```{r}
 
 write_rds(draws1,"data/generated_data/figure4/draws1.rds")
 write_rds(f4a_p2_df,"data/generated_data/figure4/f4a_p2_df.rds")
@@ -826,28 +703,22 @@ write_rds(draws3_2023,"data/generated_data/figure4/draws3_2023.rds")
 
 
 
-## Figure 4: Reconstruction of dengue transmission and risk from catalytic model.  
+## Figure 3: Reconstruction of dengue transmission and risk from catalytic model.  
 
 ```{r}
 
 modelfit<-modelobject$fit
 
 
+```
 
+```{r}
 
 draws1 <- read_rds("data/generated_data/figure4/draws1.rds")
 f4a_p2_df <- read_rds("data/generated_data/figure4/f4a_p2_df.rds")
 pop_groups <- read_rds("data/generated_data/figure4/pop_groups.rds")
 cumlambdas <- read_rds("data/generated_data/figure4/cumlambdas.rds")
 draws3_2023 <- read_rds("data/generated_data/figure4/draws3_2023.rds")
-
-
-
-
-
-# count(pop_groups,AgeGroup) %>%
-
-
 
 ```
 
@@ -1012,51 +883,10 @@ figure4 <- plot_grid(
                   ),nrow=2)
 
                      
-
-#           ,
-#       axis="bl",
-#        label_size = 12,   
-#        labels = c("A","B","C","","D",""),
-#       rel_widths = c(3,1.5)
-# 
-# )
-
-
-
-
-# figure4 <- plot_grid(f4a_p1,f4a_p2,
-#           f4b+theme(legend.position = "none"),
-#                 get_legend(f4b),
-#                   f4c,
-#       ggplot()+theme_void(),
-#       nrow=3,
-#       align = "hv",
-#       axis="bl",
-#        label_size = 12,   
-#        labels = c("A","B","C","","D",""),
-#       rel_widths = c(3,1.5)
-# 
-# )
-          
-          
-      
-
 figure4
+```
 
-
-# ggsave(filename = "output/figures/figure4_new.png",
-#        plot = figure4,
-#        height = f4_height,
-#        width = f4_width,
-#        scale=1.1
-#        )
-# 
-# ggsave(filename = "output/figures/figure4_new.pdf",
-#        plot = figure4,
-#        height = f4_height,
-#        width = f4_width,
-#        scale=1.1
-#        )
+```{r}
 
 
 
@@ -1072,56 +902,6 @@ ggsave(filename = "output/figures/figure4_bg_new_new_ticks.tiff",
        )
 
 
-
-ggsave(filename = "output/figures/panels/f4a_p1.tiff",
-       plot = f4a_p1,
-       height = f4_height/2,
-       width = f4_width/3*2,
-       scale=1.1,
-       bg="white"
-       )
-
-ggsave(filename = "output/figures/panels/f4a_p2.tiff",
-       plot = f4a_p2,
-       height = f4_height/2,
-       width = f4_width/3,
-       scale=1.1,
-       bg="white"
-       )
-
-ggsave(filename = "output/figures/panels/f4b.tiff",
-       plot = f4b+theme(legend.position = "none"),
-       height = f4_height/2,
-       width = f4_width/2,
-       scale=1.1,
-       bg="white"
-       )
-
-ggsave(filename = "output/figures/panels/f4c.tiff",
-       plot = f4c,
-       height = f4_height/2,
-       width = f4_width/2,
-       scale=1.1,
-       bg="white"
-       )
-
-
-
-# f4c <- ggplot(draws3_2023, aes(x = age, y = median)) +
-#       geom_line() +
-#       geom_ribbon(alpha = 0.5, aes(ymin = lb, ymax = ub)) +
-#       labs(x = "Age (years) in 2023",
-#            y = "% of population\nwith one previous DENV infection") +
-#       scale_y_continuous(labels = scales::percent_format(), limits = c(0, 0.5)) + 
-#       scale_x_continuous(limits = c(0, 50), breaks = seq(0, 50, 5)) +  # Set limits and breaks
-#       theme_minimal() +
-#       theme(
-#             panel.grid.minor = element_blank(),  # Remove minor grid lines
-#             panel.grid.major = element_blank(),  # Remove major grid lines
-#             panel.background = element_blank(),   # Remove panel background
-#             plot.background = element_blank(),    # Remove plot background
-#             axis.line = element_line(color = "black")  # Add axis lines
-#       )
 
 ```
 
@@ -1171,27 +951,11 @@ f4b_table%>%
       summary()
 
 f4b_table%>%
-      # filter(year %in% c(2016,2018,2023)) %>%
       filter(Type=="Multiple times")
 
 
 draws3_2023
 
-# draws3_2023 %>% filter(median==max(median))
-
-
-
-# modelfit %>%
-#       spread_draws(lambda[year])%>%
-#       mutate(actual_year = 2023 + (year - 64))%>%  # Convert index to actual years
-#       filter(actual_year %in% c(2016))  %>%
-#       group_by(actual_year) %>%
-#       summarize(
-#             median = median(lambda * 4),
-#             lower = quantile(lambda * 4, 0.25),
-#             upper = quantile(lambda * 4, 0.75),
-#             .groups = 'drop'
-#       )
 
 
 
@@ -1290,6 +1054,9 @@ cohort_fig <- cohort_df%>%
             axis.text.x = element_text(angle=45,hjust = 1))
 
 cohort_fig
+```
+
+```{r}
 
 ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort.png")
 ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort.pdf")
@@ -1297,451 +1064,6 @@ ggsave(plot=cohort_fig,filename = "output/figures/supplementary_figures/cohort_n
        height = 5,width=6
        )
 
-# plot_grid(fig2c,labels=c("C"))
-
-# library(cowplot)
-# 
-# fig_df_2b <-long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(IN_AS)
-# 
-# f2b <- fig_df_2b%>%
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group))+
-#       geom_tile(data=fig_df_2b %>%
-#             filter(year %in% c(2017,2018)),fill=NA,col="black")+
-# 
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(`Final Test Result`~., scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       scale_x_discrete("Year",limits=factor(2007:2023))+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1))+
-#       ggtitle("Resided in American Samoa\nduring outbreak")
-# 
-# 
-# fig_df_2c <-long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(!IN_AS)
-#       
-# 
-# 
-# f2c <- fig_df_2c%>%
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group))+
-#       geom_tile(data=fig_df_2c %>%
-#             filter(year %in% c(2017,2018)),fill=NA,col="black")+
-# 
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(`Final Test Result`~., scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       xlab("Year")+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1))+
-#       ggtitle("Did not reside in\nAmerican Samoa during outbreak")
-# 
-# 
-# 
-# plot_grid(f2b+theme(legend.position = "none")
-#                 ,f2c,
-#           rel_widths = c(1,1.35)
-#           )
-
-# 
-# long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group)) %>%
-#       filter(birth_group=="American Samoa")%>%
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group),col="black")+
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(`Final Test Result`~birth_group, scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       xlab("Year")+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1)
-#       )
-# 
-# 
-# long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group)) %>%
-#       filter(birth_group!="American Samoa")%>%
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group),col="black")+
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(`Final Test Result`~birth_group, scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       xlab("Year")+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1)
-#       )
-# 
-# 
-# long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(`Final Test Result`=="P")%>% 
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group))+
-#       geom_tile(data=long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(`Final Test Result`=="P") %>%
-#             filter(year %in% c(2017,2018)),fill=NA,col="black")+
-# 
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(IN_AS~`Final Test Result`, scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       xlab("Year")+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1))
-# 
-# long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(`Final Test Result`=="N")%>%
-#       ggplot(aes(x=factor(year), y=reorder(factor(`Record ID`),yob)))+
-#       geom_tile(aes(fill=Former_location_group))+
-#       geom_tile(data=long_dataset %>%
-#       inner_join(distinct(nonendemies,`Record ID`,`Final Test Result`,birth_group,IN_AS)) %>%
-#       filter(`Final Test Result`=="N") %>%
-#             filter(year %in% c(2017,2018)),fill=NA,col="black")+
-# 
-#       # geom_vline(
-#       #       xintercept = which(levels(factor(f2b$year)) == "2017"),
-#       #       color = "black",
-#       #       linewidth = 3  
-#       # )+
-#       facet_grid(IN_AS~`Final Test Result`, scales="free_y", space = "free_y")+
-#       ylab("Serosurvey Participant ID")+
-#       xlab("Year")+
-#       scale_fill_brewer("Location", palette="Set2")+
-#       theme_cowplot()+
-#       theme(axis.text.y = element_blank(),
-#             axis.ticks.y = element_blank(),
-#             axis.text.x = element_text(angle=45,hjust = 1))
-
-
-
-
-```
-
-
-### Location dataset sensitivity analyses
-
-
-```{r}
-
-all_draws <- read_rds("data/generated_data/supplement/all_draws.rds")
-
-
-
-all_draws %>%
-      mutate(year=2023-max(year)+year) %>%
-      group_by(year,population)%>%
-      median_qi() %>%
-      filter(year>=2008)%>%
-      mutate(Population=case_when(
-            population=="everyone" ~ "All participants,\nno residency data",
-            population=="lifelong" ~ "Only lifelong residents,\nno residency data",
-            population=="latter" ~ "All participants,\nlatter location used",
-            population=="former" ~ "All participants,\nformer location used"
-      ))%>%
-      ggplot(aes(x=factor(year),y=cumhaz_to_prob(lambda*4),col=Population))+
-      geom_point(aes(col=Population),
-                 position = position_dodge(0.5)
-                 )+
-      geom_linerange(aes(col=Population,
-                         ymin=cumhaz_to_prob(.lower*4),ymax = cumhaz_to_prob(.upper*4)),
-                     position = position_dodge(0.5)
-                     )+
-      scale_color_viridis_d()+
-      xlab("Year")+
-      ylab("Force of Infection")+
-      theme_cowplot()+
-      theme(axis.text.x = element_text(angle = 45, hjust=1))
-
-```
-
-
-### Combo fit figure 1
-
-```{r}
-
-
-# 
-# read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds")%>% 
-#       spread_draws(lambda[year]) %>%
-#       ungroup()%>%
-#       mutate(year=2023-max(year)+year) %>%
-#       mutate(newyear=case_when(
-#             year>2018 ~ as.character(year),
-#             year==2018 ~"2017-2018",
-#             year<2018 ~ as.character(year-1)
-#       )) %>%
-#       filter(year>=2009)%>%
-#       group_by(newyear)%>%
-#       median_qi() %>%
-#       ggplot(aes(x=newyear,y=cumhaz_to_prob(lambda*4)))+
-#       geom_point()+
-#       geom_linerange(aes(ymin=cumhaz_to_prob(lambda.lower*4),ymax =cumhaz_to_prob( lambda.upper*4)))+
-#       scale_y_continuous(limits=c(0,0.75))+
-#       xlab("Year")+ylab("Force of Infection")+
-#       theme_cowplot()+
-#       theme(axis.text.x = element_text(angle = 45,hjust=1))
-# 
-# read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds")%>% 
-#       gather_draws(logit_lambda_nonend,logit_lambda_end) %>%
-#       median_qi() %>%
-#       mutate(setting=ifelse(.variable=="logit_lambda_nonend",
-#                             "Non-endemic","Pacific Islands"
-#                             )) %>%
-#       mutate(.value=4*expit(.value),
-#              .lower  =4*expit(.lower),
-#              .upper =4*expit(.upper)
-#              )
-
-
-
-
-```
-
-### Combo fit figure 2
-
-```{r}
-
-combo_sf1a <- read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds") %>% 
-      spread_draws(lambda[year]) %>%
-      group_by(year) %>%
-      summarize(
-            median = median(lambda * 4),
-            lower = quantile(lambda * 4, 0.025),
-            upper = quantile(lambda * 4, 0.975),
-            .groups = 'drop'
-      ) %>%
-      mutate(actual_year = 2023 + (year - 64))%>%  # Convert index to actual years
-      filter(actual_year >= 2008)%>%
-      mutate(newyear=case_when(
-            actual_year>2018 ~ as.character(actual_year),
-            actual_year==2018 ~"2017-2018",
-            actual_year<2018 ~ as.character(actual_year-1)
-      )) %>%
-      ggplot(aes(x = newyear)) +
-      geom_hline(yintercept = 0,col="grey90")+
-      geom_point(aes(y = cumhaz_to_prob(median)),size=f4_size,alpha=f4_alpha) +
-      geom_linerange(aes(ymin = cumhaz_to_prob(lower), ymax = cumhaz_to_prob(upper)),lwd=f4_lwd) +
-      xlab("Year")+
-      theme_minimal() +  # Using minimal theme
-      theme(
-            panel.grid.minor = element_blank(),  # Remove minor grid lines
-            panel.grid.major = element_blank(),  # Remove major grid lines
-            panel.background = element_blank(),   # Remove panel background
-            plot.background = element_blank(),    # Remove plot background
-            axis.line = element_line(color = "black")  # Add axis lines
-      )+ 
-      theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)) +
-                scale_y_continuous("Annual\nForce of Infection",
-                                   limits=c(0,0.7)
-                                   )
-
-combo_sf1b <- read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds") %>%
-      gather_draws(logit_lambda_nonend,logit_lambda_end) %>%
-      median_qi() %>%
-      mutate(setting=ifelse(.variable=="logit_lambda_nonend",
-                            "Non-endemic","Endemic"
-                            )) %>%
-      mutate(.value=4*expit(.value),
-             .lower  =4*expit(.lower),
-             .upper =4*expit(.upper)
-             ) %>%
-      bind_rows(read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds") %>%
-      spread_draws(lambda[year]) %>%
-      mutate(actual_year = 2023 + (year - 64))%>%  # Convert index to actual years
-      filter(actual_year >= 2008)   %>%
-      group_by(.draw)%>%
-      summarise(lambda=mean(lambda))%>%
-      ungroup() %>%
-      summarize(
-            .value = median((lambda* 4) ),
-            .lower = quantile((lambda* 4) , 0.025),
-            .upper = quantile((lambda* 4) , 0.975),
-            .groups = 'drop'
-      ) %>%
-      mutate(setting="American Samoa"))%>% 
-      # mutate(setting=ifelse(setting=="American Samoa",
-      #                       "American\nSamoa",setting
-      #                       ))%>%
-      ggplot(aes(x=(setting),y=cumhaz_to_prob(.value)))+
-      geom_hline(yintercept = 0,col="grey90")+
-      geom_point(size=f4_size,alpha=f4_alpha)+
-      geom_linerange(aes(ymin=cumhaz_to_prob(.lower),ymax=cumhaz_to_prob(.upper)),lwd=f4_lwd)+
-      theme_minimal()+
-      xlab("Setting") +  # Using minimal theme
-      theme(
-            panel.grid.minor = element_blank(),  # Remove minor grid lines
-            panel.grid.major = element_blank(),  # Remove major grid lines
-            panel.background = element_blank(),   # Remove panel background
-            plot.background = element_blank(),    # Remove plot background
-            axis.line = element_line(color = "black")  # Add axis lines
-      )+ 
-      theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)) +
-                scale_y_continuous("Average\nForce of Infection",
-                                   limits=c(0,0.6)
-                                   )
-
-combo_sf1c <- read_rds("data/generated_data/supplement/pop_groups_supplement.rds") %>%
-      select(-median) %>%
-      gather(type,value,-c(year,.draw)) %>%
-      group_by(type,year)%>%
-      summarise(median=median(value),
-                lb=quantile(value,0.025),
-                ub=quantile(value,0.975)
-      ) %>%
-      mutate(Type=factor(type,levels=c("susc", "mono", "the_rest"),labels=c("Naïve","Only once", "Multiple times")))%>%
-      mutate(year=2023-max(year)+year) %>%
-      mutate(newyear=case_when(
-            year>2018 ~ as.character(year),
-            year==2018 ~"2017-2018",
-            year<2018 ~ as.character(year-1)
-      )) %>%
-      filter(year>=2009)%>%
-      ggplot(aes(x = newyear, y = median, color = fct_rev(Type), fill = fct_rev(Type),group=fct_rev(Type))) +
-      geom_line(linewidth = f4_lwd) +
-      geom_ribbon(aes(ymin = lb, ymax = ub), alpha = 0.4, color = NA) +
-            # Format y-axis as percentages
-      scale_y_continuous(labels = percent_format(accuracy = 1)) +
-      
-      labs(
-            x = "Year",
-            y = "% of population",
-            color = "DENV Infection\nHistory",
-            fill = "DENV Infection\nHistory"
-      ) +
-       scale_color_brewer(palette = "Dark2")+
-      scale_fill_brewer(palette = "Dark2")+
-      theme_minimal(base_size = 12) +
-      theme(
-            legend.title = element_text(face = "bold"),
-            legend.text = element_text(size = 10),
-            axis.text = element_text(size = 10),
-            axis.title = element_text(size = 10),
-            panel.grid.minor = element_blank(),
-            panel.grid.major = element_blank(),
-            panel.background = element_blank(),
-            plot.background = element_blank(),
-            axis.line = element_line(color = "black"),
-            axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1) 
-            
-      )
-
-
-
-
-combo_sf1d <- read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds") %>%
-      spread_draws(mono[age, year]) %>%
-      filter(year %in% c(7)) %>%
-      mutate(ag=cut(age,seq(0,50,5))) %>%
-      group_by(ag,.draw,year)%>%
-      summarise(mono=mean(mono)) %>%
-      group_by(ag,year)%>%
-      summarise(
-                  median = median(mono),
-                  lb = quantile(mono, 0.025),
-                  ub = quantile(mono, 0.975),
-                  .groups = 'drop'
-            )  %>%
-      mutate(age_group=factor(
-            ag,
-            labels=c(
-                  "1-5",
-                  "6-10",
-                  "11-15",
-                  "16-20",
-                  "21-25",
-                  "26-30",
-                  "31-35",
-                  "36-40",
-                  "41-45",
-                  "46-50"
-            )
-            ))%>%
-      ggplot(aes(x=age_group,y=median*100))+
-      geom_point(col="#D95F02",size=3,alpha=f4_alpha)+
-      geom_linerange(aes(ymin=lb*100,ymax=ub*100),col="#D95F02",lwd=1) +  # Set limits and breaks
-      theme_minimal() +
-      labs(x = "Age (years) in 2023",
-           y = "%  infected\n only once with DENV") +
-      theme(
-            panel.grid.minor = element_blank(),  # Remove minor grid lines
-            panel.grid.major = element_blank(),  # Remove major grid lines
-            panel.background = element_blank(),   # Remove panel background
-            plot.background = element_blank(),    # Remove plot background
-            axis.line = element_line(color = "black"),  # Add axis lines
-            axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)
-      )
-
-
-      
-      
-plot_grid(combo_sf1a,combo_sf1b,
-          combo_sf1c+theme(legend.position = "none"),
-                get_legend(combo_sf1c),
-                  combo_sf1d,
-      ggplot()+theme_void(),
-      nrow=3,
-      align = "hv",
-      axis="bl",
-       label_size = 12,   
-       labels = c("A","B","C","","D",""),
-      rel_widths = c(3,1.5)
-
-)
-
-#this is for year 2023 
-# read_rds(file="output/model_fits/20250818_1943_former_combo1718.rds")%>% 
-#       spread_draws(mono[age, year]) %>%
-#       filter(year %in% c(1,2,7)) %>%
-#       group_by(age,year) %>%
-#       summarise(
-#             median = median(mono),
-#             lb = quantile(mono, 0.025),
-#             ub = quantile(mono, 0.975),
-#             .groups = 'drop'
-#       ) %>%
-#       ggplot(aes(x=age,y=median,col=factor(year+2015),fill = factor(year+2015)))+
-#       geom_ribbon(aes(ymin=lb,ymax=ub),alpha=0.5,col=NA)+
-#       geom_line()
 
 ```
 
@@ -1972,6 +1294,10 @@ new_sf <- plot_grid(sf_p1,sf_p2,ncol=2,rel_widths = c(2.5,1),labels=c("A","B")) 
 
 
 new_sf
+
+```
+
+```{r}
 
 ggsave(
       plot=new_sf,
