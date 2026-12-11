@@ -82,57 +82,6 @@ for(name in names(analysis_set)){
 }
 
 
-# analysis_set$everyone$endres_2007 %>% table()
-
-
-
-
-# 
-# ## Serosurvey data
-# serosurv_data = read.csv('Data/merged_latter1.csv') %>% dplyr::select(-X) %>% rename(RecordID=Record.ID,
-#                                                                                      Age=Calculated.age.based.on.DOB.,
-#                                                                                      Village=Village.of.Residence) %>%
-#       filter(Final.Test.Result!="I")#%>%
-#       # filter(!RecordID %in% c(799, 197, 174,850, 792, 415, 251, 187, 825, 778, 296 ))
-#       
-# colnames(serosurv_data) = gsub('X','res_',colnames(serosurv_data))
-# 
-# 
-# # serosurv_data = 
-# # serosurv_data = serosurv_data 
-# ## Define endemicity of residence by year
-# allcountries = unique(unlist(c(serosurv_data[,paste0('res_',2007:2022)])))
-# endemic_list = c("Fiji","Philippines","Western Samoa","Tuvalu")
-# 
-# for (y in 2007:2023) {
-#       
-#       serosurv_data[,paste0("endres_",y)] = -1*as.numeric(is.na(serosurv_data[,paste0("res_",y)])) +
-#             as.numeric(serosurv_data[,paste0("res_",y)] %in% endemic_list) +
-#             2*as.numeric(serosurv_data[,paste0("res_",y)] %in% c("American Samoa"))
-#       
-#       
-#       # serosurv_data[,paste0("endres_",y)] <- -1*as.numeric(is.na(serosurv_data[,paste0("res_",y)]))
-#       
-#       # #everyone lives in AS
-#       # serosurv_data[,paste0("endres_",y)] = -1*as.numeric(is.na(serosurv_data[,paste0("res_",y)])) + 
-#       #       # as.numeric(serosurv_data[,paste0("res_",y)] %in% endemic_list) + 
-#       #       2*as.numeric(!is.na(serosurv_data[,paste0("res_",y)]))
-#       
-# }
-
-
-
-
-
-# # Observed seroprevalence and binomial CIs by birth year and island
-# bb_data = serosurv_data %>% group_by(yob) %>% summarise(n=n(),x=sum(Seropositive))
-# bin_cis = t(sapply(1:nrow(bb_data),
-#                    function(x) {
-#                          d=binom.confint(bb_data$x[x],bb_data$n[x])
-#                          return(rbind(d$mean[d$method=="wilson"],d$lower[d$method=="wilson"],d$upper[d$method=="wilson"]))
-#                    }))
-# colnames(bin_cis)=c("SP","lwr","upr")
-
 
 
 
